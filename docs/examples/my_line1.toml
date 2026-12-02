@@ -1,0 +1,33 @@
+# sample.L5K から選んだタグを模擬 PLC で記録する例
+[session]
+name = "line1_test"
+output_dir = "logs"
+
+[driver]
+kind = "mock"          # 実機では "rockwell" にして path = "192.168.1.10/0" を書く
+
+[acquisition]
+period_ms = 100
+
+[record]
+mode = "all"
+
+[[tags]]
+name = "Motor1.Speed"
+alias = "Speed"
+datatype = "DINT"
+
+[[tags]]
+name = "Motor1.Current"
+alias = "Current"
+datatype = "REAL"
+
+[[tags]]
+name = "Counter"
+alias = "Count"
+datatype = "DINT"
+
+[[tags]]
+name = "Motor1.Running"
+alias = "Running"
+datatype = "BOOL"
