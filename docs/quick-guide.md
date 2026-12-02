@@ -1,7 +1,7 @@
 <!-- このファイルは非公開リポジトリから自動でコピーしています。ここを直接直しても次のリリースで上書きされます。 -->
 # PLCLogger かんたんガイド
 
-**版 0.17.0** ・ インストールと基本の使い方(簡易版)
+**版 0.18.0** ・ インストールと基本の使い方(簡易版)
 
 PLCLogger は、Rockwell(CompactLogix / ControlLogix)・Beckhoff(TwinCAT 3)の PLC、Wonderware InTouch、OPC UA サーバー(PLC 内蔵・Kepware など)からタグの値を読み取り、トレンドとして記録するソフトです。操作はすべてブラウザの画面で行います。PLC へは読み取りの要求だけを送り、PLC のプログラムやスキャンタイムには手を加えません。
 
@@ -13,7 +13,7 @@ PLCLogger は、Rockwell(CompactLogix / ControlLogix)・Beckhoff(TwinCAT 3)の P
 
 対象: Windows 10 / 11
 
-1. `PLCLogger-Setup-0.17.0-x64.exe` をダブルクリックします。
+1. `PLCLogger-Setup-0.18.0-x64.exe` をダブルクリックします。
     - 「Windows によって PC が保護されました」と出たら「詳細情報」→「実行」。
     - 管理者の許可を求められたら「はい」。
 2. 画面に沿って進め、「完了」を押すと PLCLogger が起動し、ブラウザで画面(`http://127.0.0.1:8080/`)が開きます。
@@ -34,11 +34,11 @@ PLCLogger は、Rockwell(CompactLogix / ControlLogix)・Beckhoff(TwinCAT 3)の P
 
 対象: Raspberry Pi OS 64bit 版(Bookworm / Trixie)
 
-1. `plclogger-pi-0.17.0-aarch64.tar.gz` を USB メモリなどで Pi にコピーします。
+1. `plclogger-pi-0.18.0-aarch64.tar.gz` を USB メモリなどで Pi にコピーします。
 2. ターミナルで次を実行します。
 
-        tar xzf plclogger-pi-0.17.0-aarch64.tar.gz
-        cd plclogger-pi-0.17.0-aarch64
+        tar xzf plclogger-pi-0.18.0-aarch64.tar.gz
+        cd plclogger-pi-0.18.0-aarch64
         sudo ./install.sh
 
 3. 「電源を入れたら自動で起動させますか?」に `Y`、続けて管理者パスワードを入力します。空のまま Enter を押すと初期パスワード `1` になります(LAN の他の PC から開ける状態で起動します)。
@@ -101,7 +101,7 @@ PLC の種類と接続先、取得周期、記録方法、トリガーを決め�
 
 ### ⑤ システム設定
 
-管理者パスワード(設定の変更・開始/停止に必要。初期パスワードは `1`)、閲覧用パスワード、**LAN の他の PC から開けるようにする**、ポート番号、起動時に自動で収集を開始(停電からの復帰用)、時刻同期の確認、**保存先の容量と古いログの自動削除**を設定します。LAN の設定は「保存」→「再起動して反映」で切り替わります。他の PC から開くアドレスもここに出ます。
+管理者パスワード(設定の変更・開始/停止に必要。初期パスワードは `1`)、閲覧用パスワード、**LAN の他の PC から開けるようにする**(LAN が 2 つあるときは「PLC 用 LAN」と「画面と外部向けの通信を開く LAN」を分けて選べます。Raspberry Pi で外部向けの LAN を作る `client-lan.sh` は使い方ガイドの「2 つ目の LAN を外部向けにする」 <https://github.com/Chieko1993/PLC-Logger-releases/blob/main/docs/client-lan.md>)、ポート番号、起動時に自動で収集を開始(停電からの復帰用)、時刻同期の確認、**保存先の容量と古いログの自動削除**を設定します。LAN の設定は「保存」→「再起動して反映」で切り替わります。他の PC から開くアドレスもここに出ます。
 
 ![システム設定](images/web_12_system.png)
 
